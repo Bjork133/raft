@@ -7,8 +7,6 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <div class="ambient ambient-one"></div>
-    <div class="ambient ambient-two"></div>
     <div class="app-shell">
       <aside class="sidebar">
         <div class="brand">
@@ -16,10 +14,10 @@
           <div><strong>RAFT</strong><span>CRYPT / 0.3</span></div>
         </div>
         <nav class="nav" aria-label="Разделы">
-          <button class="nav-item active" data-mode="encrypt"><span>↗</span>Шифрование</button>
-          <button class="nav-item" data-mode="decrypt"><span>↙</span>Расшифровка</button>
-          <button class="nav-item" data-page="inspector"><span>⌕</span>Инспектор</button>
-          <button class="nav-item" data-page="settings"><span>⚙</span>Оформление</button>
+          <button class="nav-item active" data-mode="encrypt">Шифрование</button>
+          <button class="nav-item" data-mode="decrypt">Расшифровка</button>
+          <button class="nav-item" data-page="inspector">Инспектор</button>
+          <button class="nav-item" data-page="settings">Оформление</button>
         </nav>
         <div class="security-note">
           <span class="status-dot"></span>
@@ -30,8 +28,8 @@
 
       <main class="workspace">
         <header class="topbar">
-          <div><p class="eyebrow">ЛОКАЛЬНЫЙ КРИПТОГРАФИЧЕСКИЙ КОНТЕЙНЕР</p><h1 id="page-title">Шифрование</h1></div>
-          <button id="key-qr-top" class="button ghost">▦ QR ключа</button>
+          <div class="topbar-main"><h1 id="page-title">Шифрование</h1><p class="subline">Локальный контейнер · AES-256-CTR · HMAC-SHA256</p></div>
+          <button id="key-qr-top" class="button ghost">QR ключа</button>
         </header>
 
         <section id="crypto-page" class="page">
@@ -65,7 +63,7 @@
               </section>
 
               <section id="advanced-card" class="card">
-                <button id="advanced-toggle" class="card-heading collapsible" aria-expanded="false"><span class="step">03</span><div><h2>Дополнительно</h2><p>Сжатие, стеганография, части и двойное дно</p></div><span class="chevron">⌄</span></button>
+                <button id="advanced-toggle" class="card-heading collapsible" aria-expanded="false"><span class="step">03</span><div><h2>Дополнительно</h2><p>Сжатие, стеганография, части и двойное дно</p></div><span class="chevron" aria-hidden="true"></span></button>
                 <div id="advanced-content" class="advanced-content hidden">
                   <div class="options-grid">
                     <label class="check-row"><input id="save-name" type="checkbox" /><span>Сохранить исходное имя</span></label>
@@ -93,8 +91,8 @@
 
             <aside class="action-column">
               <section class="card action-card">
-                <span class="eyebrow">ГОТОВО К ОПЕРАЦИИ</span><h2 id="action-heading">Создать контейнер</h2><p id="action-description">Данные будут зашифрованы локально с проверкой целостности.</p>
-                <button id="execute" class="button primary">Зашифровать <span>↗</span></button>
+                <span class="kicker">Готово к операции</span><h2 id="action-heading">Создать контейнер</h2><p id="action-description">Данные будут зашифрованы локально с проверкой целостности.</p>
+                <button id="execute" class="button primary">Зашифровать</button>
                 <button id="clear" class="button ghost">Очистить поля</button>
                 <div class="progress-wrap"><div class="progress-label"><span id="progress-text">Ожидание</span><span id="progress-percent">0%</span></div><div class="progress-track"><div id="progress-bar"></div></div></div>
               </section>
@@ -105,24 +103,24 @@
         </section>
 
         <section id="inspector-page" class="page hidden">
-          <section class="card inspector-card"><div class="card-heading"><span class="step">⌕</span><div><h2>Инспектор контейнера</h2><p>Показывает только открытые метаданные, ключ не требуется</p></div></div><div class="path-row"><input id="inspect-source" type="text" placeholder="Контейнер или любая его часть…" /><button id="pick-inspect" class="button secondary">Выбрать</button><button id="inspect-run" class="button primary">Анализ</button></div><div id="inspect-result" class="metadata-grid"></div></section>
+          <section class="card inspector-card"><div class="card-heading"><div><h2>Инспектор контейнера</h2><p>Показывает только открытые метаданные, ключ не требуется</p></div></div><div class="path-row"><input id="inspect-source" type="text" placeholder="Контейнер или любая его часть…" /><button id="pick-inspect" class="button secondary">Выбрать</button><button id="inspect-run" class="button primary">Анализ</button></div><div id="inspect-result" class="metadata-grid"></div></section>
         </section>
 
         <section id="settings-page" class="page hidden">
           <div class="settings-grid">
-            <section class="card"><div class="card-heading"><span class="step">◐</span><div><h2>Персонализация</h2><p>Настройки хранятся только на этом устройстве</p></div></div>
+            <section class="card"><div class="card-heading"><div><h2>Персонализация</h2><p>Настройки хранятся только на этом устройстве</p></div></div>
               <label><span class="field-label">Тема</span><select id="theme"><option value="dark">Graphite</option><option value="light">Daylight</option><option value="midnight">Midnight</option><option value="sand">Sand</option></select></label>
-              <div class="two-columns"><label><span class="field-label">Акцентный цвет</span><input id="accent" type="color" value="#7c5cff" /></label><label><span class="field-label">Радиус элементов</span><input id="radius" type="range" min="0" max="24" value="14" /></label></div>
+              <div class="two-columns"><label><span class="field-label">Акцентный цвет</span><input id="accent" type="color" value="#c8a24a" /></label><label><span class="field-label">Радиус элементов</span><input id="radius" type="range" min="0" max="24" value="14" /></label></div>
               <label><span class="field-label">Масштаб интерфейса <output id="scale-output">100%</output></span><input id="scale" type="range" min="85" max="125" value="100" /></label>
               <label class="check-row"><input id="compact" type="checkbox" /><span>Компактные отступы</span></label>
             </section>
-            <section class="card"><div class="card-heading"><span class="step">&lt;/&gt;</span><div><h2>Пользовательский CSS</h2><p>Полная свобода оформления без пересборки</p></div></div><textarea id="custom-css" class="mono css-editor" placeholder="Например:&#10;.sidebar { background: #101018; }&#10;.button.primary { border-radius: 4px; }"></textarea><div class="button-row"><button id="apply-theme" class="button primary">Применить и сохранить</button><button id="reset-theme" class="button ghost">Сбросить</button></div></section>
+            <section class="card"><div class="card-heading"><div><h2>Пользовательский CSS</h2><p>Полная свобода оформления без пересборки</p></div></div><textarea id="custom-css" class="mono css-editor" placeholder="Например:&#10;.sidebar { background: #101018; }&#10;.button.primary { border-radius: 4px; }"></textarea><div class="button-row"><button id="apply-theme" class="button primary">Применить и сохранить</button><button id="reset-theme" class="button ghost">Сбросить</button></div></section>
           </div>
         </section>
       </main>
     </div>
 
-    <dialog id="qr-dialog" class="modal"><button id="close-qr" class="modal-close">×</button><span class="eyebrow">ПЕРЕДАЧА КЛЮЧА</span><h2>QR-код</h2><p>Любой, кто отсканирует код, получит ключ. Не показывайте его посторонним.</p><div id="qr-image" class="qr-image"></div><textarea id="qr-payload" class="mono" readonly></textarea><div class="button-row"><button id="copy-qr" class="button secondary">Копировать</button><button id="save-qr" class="button primary">Сохранить SVG</button></div></dialog>
+    <dialog id="qr-dialog" class="modal"><button id="close-qr" class="modal-close">×</button><span class="kicker">Передача ключа</span><h2>QR-код</h2><p>Любой, кто отсканирует код, получит ключ. Не показывайте его посторонним.</p><div id="qr-image" class="qr-image"></div><textarea id="qr-payload" class="mono" readonly></textarea><div class="button-row"><button id="copy-qr" class="button secondary">Копировать</button><button id="save-qr" class="button primary">Сохранить SVG</button></div></dialog>
     <div id="toast" class="toast hidden" role="status"></div>
     <script type="module" src="/app.js"></script>
   </body>

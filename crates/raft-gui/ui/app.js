@@ -10,7 +10,7 @@ let busy = false;
 let toastTimer;
 let qrPayload = "";
 
-const defaults = { theme: "dark", accent: "#7c5cff", radius: 14, scale: 100, compact: false, customCss: "" };
+const defaults = { theme: "dark", accent: "#c8a24a", radius: 14, scale: 100, compact: false, customCss: "" };
 
 function toast(message, type = "success") {
   const element = $("#toast");
@@ -46,7 +46,7 @@ function setMode(nextMode) {
   $("#folder-source-wrap").classList.toggle("hidden", !encrypting);
   $("#action-heading").textContent = encrypting ? "Создать контейнер" : "Восстановить данные";
   $("#action-description").textContent = encrypting ? "Данные будут зашифрованы локально с проверкой целостности." : "HMAC будет проверен до создания расшифрованного файла.";
-  $("#execute").innerHTML = encrypting ? "Зашифровать <span>↗</span>" : "Расшифровать <span>↙</span>";
+  $("#execute").textContent = encrypting ? "Зашифровать" : "Расшифровать";
   $("#source").placeholder = encrypting ? "Выберите файл или папку…" : "Выберите контейнер или его часть…";
   $("#result-card").classList.add("hidden");
 }
