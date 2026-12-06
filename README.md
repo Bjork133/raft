@@ -58,26 +58,15 @@ CLI появится в `target/release/raft`. Пакеты приложения
 
 ## Windows
 
-Требуются:
+Подробная инструкция и скрипт сборки — в [`packaging/windows/`](packaging/windows/README.md):
+`build-windows.ps1` собирает `raft.exe` и GUI-инсталлятор (`.msi`/`.exe`).
 
-1. [Rust через rustup](https://rustup.rs/) с toolchain `stable-x86_64-pc-windows-msvc`.
-2. [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) с компонентом «Разработка классических приложений на C++».
-3. Node.js LTS.
-4. Microsoft Edge WebView2 Runtime (обычно уже установлен в Windows 10/11).
+Нужны Rust (toolchain `stable-x86_64-pc-windows-msvc`), Microsoft C++ Build Tools, Node.js LTS
+и Microsoft Edge WebView2 Runtime. Собирать MSVC-версию Windows следует на Windows или в
+Windows CI — обычный `cargo build` на Arch не создаёт работающий Windows-инсталлятор.
 
-В PowerShell:
-
-```powershell
-cd rust
-cargo test -p raft-core --lib
-cargo build --release -p raft-cli
-
-cd crates/raft-gui
-npm install
-npm run tauri build
-```
-
-Будут созданы `target/release/raft.exe`, `raft-gui.exe` и Windows-инсталляторы в `target/release/bundle/`. Собирать MSVC-версию Windows следует на Windows или в Windows CI; обычный `cargo build` на Arch не создаёт работающий Windows-инсталлятор.
+> Папка `packaging/windows/` помечена `export-ignore` в `.gitattributes`, поэтому её нет
+> в исходных архивах (GitHub «Download ZIP», релизные tarball) — она есть только в `git clone`.
 
 ## Совместимость и тесты
 

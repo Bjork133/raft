@@ -1,0 +1,5 @@
+# Exclude OS-specific build tooling from source archives
+# (git archive, GitHub "Download ZIP" and release tarballs).
+# A git clone still contains these folders.
+packaging/windows/** export-ignore
+/packaging/windows export-ignore
