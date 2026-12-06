@@ -35,8 +35,10 @@ source=(
   "$_repo-$pkgver.tar.gz::https://github.com/Bjork133/$_repo/archive/refs/tags/$_tag.tar.gz"
   'raft.desktop'
 )
-# Replace 'SKIP' with the real hashes after publishing the tag: run `updpkgsums`.
-sha256sums=('SKIP' 'SKIP')
+sha256sums=(
+  '08094b1e6f05ac1a5ef1d83ddad886fb7d557ed3dbc15e801b4c4007d6121be1'
+  '011505f285dd75b34096948c7d3a41bc2eaee3ab58796528f3caa6510da42afa'
+)
 
 build() {
   cd "$srcdir/$_repo-$pkgver"
