@@ -1,0 +1,23 @@
+[package]
+name = "raft-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "RAFT container cryptography shared by CLI and GUI"
+
+[dependencies]
+aes = "0.8"
+ctr = "0.9"
+directories = "6"
+flate2 = "1"
+hex = "0.4"
+hmac = "0.12"
+pbkdf2 = "0.12"
+qrcode = "0.14"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+tempfile = "3"
+thiserror = "2"
+zeroize = { version = "1", features = ["derive"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }

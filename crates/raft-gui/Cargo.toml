@@ -1,0 +1,23 @@
+[package]
+name = "raft-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Cross-platform RAFT desktop application"
+
+[[bin]]
+name = "raft-gui"
+path = "src/main.rs"
+
+[lib]
+name = "raft_gui_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+raft-core = { path = "../raft-core" }
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"

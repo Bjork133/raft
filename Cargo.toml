@@ -1,0 +1,17 @@
+[workspace]
+members = [
+    "crates/raft-core",
+    "crates/raft-cli",
+    "crates/raft-gui",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.3.0"
+edition = "2021"
+license = "MIT"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

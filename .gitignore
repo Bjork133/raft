@@ -1,0 +1,4 @@
+/target/
+/crates/raft-gui/node_modules/
+/crates/raft-gui/ui/dist/
+/crates/raft-gui/gen/

@@ -1,0 +1,14 @@
+[package]
+name = "raft-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "RAFT command-line file and folder encryptor"
+
+[[bin]]
+name = "raft"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+raft-core = { path = "../raft-core" }

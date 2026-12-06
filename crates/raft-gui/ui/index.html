@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAFT CRYPT</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">R</div>
+          <div><strong>RAFT</strong><span>CRYPT / 0.3</span></div>
+        </div>
+        <nav class="nav" aria-label="Разделы">
+          <button class="nav-item active" data-mode="encrypt"><span>↗</span>Шифрование</button>
+          <button class="nav-item" data-mode="decrypt"><span>↙</span>Расшифровка</button>
+          <button class="nav-item" data-page="inspector"><span>⌕</span>Инспектор</button>
+          <button class="nav-item" data-page="settings"><span>⚙</span>Оформление</button>
+        </nav>
+        <div class="security-note">
+          <span class="status-dot"></span>
+          <div><strong>Локальная обработка</strong><p>Файлы и ключи не отправляются в сеть.</p></div>
+        </div>
+        <div class="sidebar-footer">AES-256-CTR · HMAC-SHA256<br />PBKDF2 · 200 000 итераций</div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div><p class="eyebrow">ЛОКАЛЬНЫЙ КРИПТОГРАФИЧЕСКИЙ КОНТЕЙНЕР</p><h1 id="page-title">Шифрование</h1></div>
+          <button id="key-qr-top" class="button ghost">▦ QR ключа</button>
+        </header>
+
+        <section id="crypto-page" class="page">
+          <div class="form-grid">
+            <div class="main-column">
+              <section class="card">
+                <div class="card-heading"><span class="step">01</span><div><h2>Источник</h2><p>Файл, папка или контейнер RAFT</p></div></div>
+                <div class="path-row">
+                  <input id="source" type="text" placeholder="Выберите источник…" autocomplete="off" />
+                  <button id="pick-source" class="button secondary">Обзор</button>
+                </div>
+                <label id="folder-source-wrap" class="check-row"><input id="folder-source" type="checkbox" /><span>Источник — папка (будет создан ZIP внутри контейнера)</span></label>
+                <div class="path-row output-row">
+                  <input id="destination" type="text" placeholder="Куда сохранить результат…" autocomplete="off" />
+                  <button id="pick-destination" class="button secondary">Сохранить как</button>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-heading"><span class="step">02</span><div><h2>Ключ доступа</h2><p>Ключ нигде не сохраняется приложением</p></div></div>
+                <div id="key-tabs" class="segmented">
+                  <button class="active" data-key="hex">Hex</button><button data-key="phrase">Фраза</button><button data-key="folder">Папка</button><button data-key="keyfile">Файл</button>
+                </div>
+                <div id="key-hex-panel" class="key-panel">
+                  <label class="field-label" for="hex-key">256-битный ключ</label>
+                  <div class="key-row"><input id="hex-key" class="mono" type="text" placeholder="64 hex-символа" autocomplete="off" /><button id="generate-key" class="icon-button" title="Сгенерировать">↻</button><button id="show-key-qr" class="icon-button" title="QR-код">▦</button></div>
+                </div>
+                <div id="key-phrase-panel" class="key-panel hidden"><label class="field-label" for="phrase-key">Парольная фраза</label><input id="phrase-key" type="password" placeholder="Введите надёжную фразу" autocomplete="new-password" /><p class="hint">PBKDF2-HMAC-SHA256 · 200 000 итераций</p></div>
+                <div id="key-folder-panel" class="key-panel hidden"><div class="info-box">Ключ вычисляется из имени родительской папки и целевого файла. Не переименовывайте их после шифрования.</div></div>
+                <div id="key-keyfile-panel" class="key-panel hidden"><div class="path-row"><input id="keyfile-path" type="text" placeholder="Непустой ключевой файл…" /><button id="pick-keyfile" class="button secondary">Выбрать</button></div></div>
+              </section>
+
+              <section id="advanced-card" class="card">
+                <button id="advanced-toggle" class="card-heading collapsible" aria-expanded="false"><span class="step">03</span><div><h2>Дополнительно</h2><p>Сжатие, стеганография, части и двойное дно</p></div><span class="chevron">⌄</span></button>
+                <div id="advanced-content" class="advanced-content hidden">
+                  <div class="options-grid">
+                    <label class="check-row"><input id="save-name" type="checkbox" /><span>Сохранить исходное имя</span></label>
+                    <label class="check-row"><input id="compress" type="checkbox" /><span>Сжать перед шифрованием</span></label>
+                    <label class="check-row danger-check"><input id="shred" type="checkbox" /><span>Затереть исходники после успеха</span></label>
+                  </div>
+                  <div class="two-columns">
+                    <label><span class="field-label">Срок жизни</span><select id="ttl"><option value="0">Бессрочно</option><option value="3600">1 час</option><option value="86400">24 часа</option><option value="604800">7 дней</option><option value="2592000">30 дней</option></select></label>
+                    <label><span class="field-label">Количество частей (1–99)</span><input id="parts" type="number" min="1" max="99" value="1" /></label>
+                  </div>
+                  <label class="field-label">Стего-обложка (PNG, JPG, GIF)</label>
+                  <div class="path-row"><input id="cover" type="text" placeholder="Не выбрана" /><button id="pick-cover" class="button secondary">Выбрать</button><button id="clear-cover" class="icon-button">×</button></div>
+                  <div class="dual-block">
+                    <label class="check-row"><input id="dual-enabled" type="checkbox" /><strong>Двойное дно</strong></label>
+                    <p class="hint">Один контейнер открывает разные данные разными ключами.</p>
+                    <div id="dual-fields" class="hidden inset-panel">
+                      <div class="path-row"><input id="dual-source" type="text" placeholder="Секретный файл…" /><button id="pick-dual-source" class="button secondary">Выбрать</button></div>
+                      <div class="two-columns"><select id="dual-mode"><option value="phrase">Парольная фраза</option><option value="hex">Hex-ключ</option><option value="keyfile">Ключевой файл</option><option value="folder">Ключевая папка</option></select><input id="dual-key" type="password" placeholder="Фраза, Hex или путь к файлу" /></div>
+                      <button id="dual-keyfile-pick" class="button ghost hidden">Выбрать ключевой файл второго слоя</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <aside class="action-column">
+              <section class="card action-card">
+                <span class="eyebrow">ГОТОВО К ОПЕРАЦИИ</span><h2 id="action-heading">Создать контейнер</h2><p id="action-description">Данные будут зашифрованы локально с проверкой целостности.</p>
+                <button id="execute" class="button primary">Зашифровать <span>↗</span></button>
+                <button id="clear" class="button ghost">Очистить поля</button>
+                <div class="progress-wrap"><div class="progress-label"><span id="progress-text">Ожидание</span><span id="progress-percent">0%</span></div><div class="progress-track"><div id="progress-bar"></div></div></div>
+              </section>
+              <section id="result-card" class="card result-card hidden"><span class="result-icon">✓</span><h3 id="result-title">Операция завершена</h3><p id="result-path" class="mono"></p></section>
+              <section class="card tips"><h3>Важно</h3><p>Без правильного ключа восстановить данные невозможно. Проверьте контейнер до удаления исходников.</p></section>
+            </aside>
+          </div>
+        </section>
+
+        <section id="inspector-page" class="page hidden">
+          <section class="card inspector-card"><div class="card-heading"><span class="step">⌕</span><div><h2>Инспектор контейнера</h2><p>Показывает только открытые метаданные, ключ не требуется</p></div></div><div class="path-row"><input id="inspect-source" type="text" placeholder="Контейнер или любая его часть…" /><button id="pick-inspect" class="button secondary">Выбрать</button><button id="inspect-run" class="button primary">Анализ</button></div><div id="inspect-result" class="metadata-grid"></div></section>
+        </section>
+
+        <section id="settings-page" class="page hidden">
+          <div class="settings-grid">
+            <section class="card"><div class="card-heading"><span class="step">◐</span><div><h2>Персонализация</h2><p>Настройки хранятся только на этом устройстве</p></div></div>
+              <label><span class="field-label">Тема</span><select id="theme"><option value="dark">Graphite</option><option value="light">Daylight</option><option value="midnight">Midnight</option><option value="sand">Sand</option></select></label>
+              <div class="two-columns"><label><span class="field-label">Акцентный цвет</span><input id="accent" type="color" value="#7c5cff" /></label><label><span class="field-label">Радиус элементов</span><input id="radius" type="range" min="0" max="24" value="14" /></label></div>
+              <label><span class="field-label">Масштаб интерфейса <output id="scale-output">100%</output></span><input id="scale" type="range" min="85" max="125" value="100" /></label>
+              <label class="check-row"><input id="compact" type="checkbox" /><span>Компактные отступы</span></label>
+            </section>
+            <section class="card"><div class="card-heading"><span class="step">&lt;/&gt;</span><div><h2>Пользовательский CSS</h2><p>Полная свобода оформления без пересборки</p></div></div><textarea id="custom-css" class="mono css-editor" placeholder="Например:&#10;.sidebar { background: #101018; }&#10;.button.primary { border-radius: 4px; }"></textarea><div class="button-row"><button id="apply-theme" class="button primary">Применить и сохранить</button><button id="reset-theme" class="button ghost">Сбросить</button></div></section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="qr-dialog" class="modal"><button id="close-qr" class="modal-close">×</button><span class="eyebrow">ПЕРЕДАЧА КЛЮЧА</span><h2>QR-код</h2><p>Любой, кто отсканирует код, получит ключ. Не показывайте его посторонним.</p><div id="qr-image" class="qr-image"></div><textarea id="qr-payload" class="mono" readonly></textarea><div class="button-row"><button id="copy-qr" class="button secondary">Копировать</button><button id="save-qr" class="button primary">Сохранить SVG</button></div></dialog>
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

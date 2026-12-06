@@ -1,0 +1,67 @@
+# Maintainer: Maxim Balashov <me@rsg.su>
+
+pkgname=raft-crypt
+pkgver=0.3.0
+pkgrel=1
+pkgdesc="Cross-platform RAFT file and folder encryptor (GUI and CLI)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Bjork133/raft"
+license=('MIT')
+depends=(
+  'gcc-libs'
+  'glibc'
+  'gtk3'
+  'hicolor-icon-theme'
+  'webkit2gtk-4.1'
+)
+optdepends=(
+  'libappindicator-gtk3: tray icon support'
+)
+makedepends=(
+  'base-devel'
+  'cargo'
+  'nodejs'
+  'npm'
+  'pkgconf'
+  'rust'
+  'webkit2gtk-4.1'
+)
+provides=('raft')
+
+_repo=raft
+_tag="v$pkgver"
+
+source=(
+  "$_repo-$pkgver.tar.gz::https://github.com/Bjork133/$_repo/archive/refs/tags/$_tag.tar.gz"
+  'raft.desktop'
+)
+# Replace 'SKIP' with the real hashes after publishing the tag: run `updpkgsums`.
+sha256sums=('SKIP' 'SKIP')
+
+build() {
+  cd "$srcdir/$_repo-$pkgver"
+
+  # Tauri embeds the web frontend at compile time, so build it before cargo.
+  cd crates/raft-gui
+  npm ci --no-audit --no-fund
+  npm run build
+  cd "$srcdir/$_repo-$pkgver"
+
+  cargo build --release --locked -p raft-cli -p raft-gui
+}
+
+package() {
+  cd "$srcdir/$_repo-$pkgver"
+
+  install -Dm755 target/release/raft "$pkgdir/usr/bin/raft"
+  install -Dm755 target/release/raft-gui "$pkgdir/usr/bin/raft-gui"
+
+  install -Dm644 "$srcdir/raft.desktop" "$pkgdir/usr/share/applications/raft.desktop"
+
+  local _dir="$srcdir/$_repo-$pkgver/crates/raft-gui/icons"
+  install -Dm644 "$_dir/32x32.png"      "$pkgdir/usr/share/icons/hicolor/32x32/apps/raft.png"
+  install -Dm644 "$_dir/64x64.png"      "$pkgdir/usr/share/icons/hicolor/64x64/apps/raft.png"
+  install -Dm644 "$_dir/128x128.png"    "$pkgdir/usr/share/icons/hicolor/128x128/apps/raft.png"
+  install -Dm644 "$_dir/128x128@2x.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/raft.png"
+  install -Dm644 "$_dir/icon.png"       "$pkgdir/usr/share/icons/hicolor/512x512/apps/raft.png"
+}
