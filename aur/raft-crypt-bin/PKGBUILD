@@ -1,0 +1,35 @@
+# Maintainer: Maxim Balashov <me@rsg.su>
+
+pkgname=raft-crypt-bin
+pkgver=0.3.0
+pkgrel=1
+pkgdesc="Cross-platform RAFT file and folder encryptor (GUI and CLI) — prebuilt binaries"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Bjork133/raft"
+license=('MIT')
+depends=(
+  'gcc-libs'
+  'glibc'
+  'gtk3'
+  'hicolor-icon-theme'
+  'webkit2gtk-4.1'
+)
+optdepends=(
+  'libappindicator-gtk3: tray icon support'
+)
+provides=('raft-crypt' 'raft')
+conflicts=('raft-crypt' 'raft-crypt-git')
+options=('!debug')
+
+# Release assets must mirror a `usr/` tree:
+#   usr/bin/raft, usr/bin/raft-gui,
+#   usr/share/applications/raft.desktop,
+#   usr/share/icons/hicolor/*/apps/raft.png
+source_x86_64=("raft-$pkgver-linux-x86_64.tar.gz::https://github.com/Bjork133/raft/releases/download/v$pkgver/raft-$pkgver-linux-x86_64.tar.gz")
+source_aarch64=("raft-$pkgver-linux-aarch64.tar.gz::https://github.com/Bjork133/raft/releases/download/v$pkgver/raft-$pkgver-linux-aarch64.tar.gz")
+sha256sums_x86_64=('SKIP')
+sha256sums_aarch64=('SKIP')
+
+package() {
+  cp -a "$srcdir/usr" "$pkgdir/"
+}

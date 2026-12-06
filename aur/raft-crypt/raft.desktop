@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=RAFT CRYPT
+GenericName=File Encryptor
+Comment=Encrypt and decrypt files and folders
+Exec=raft-gui
+Icon=raft
+Terminal=false
+Categories=Utility;Security;FileTools;
+Keywords=encryption;crypto;cipher;raft;
+StartupNotify=true

@@ -1,9 +1,9 @@
 # Maintainer: Maxim Balashov <me@rsg.su>
 
-pkgname=raft-crypt
-pkgver=0.3.0
+pkgname=raft-crypt-git
+pkgver=0.3.0.r1.gfb5e3ce
 pkgrel=1
-pkgdesc="Cross-platform RAFT file and folder encryptor (GUI and CLI)"
+pkgdesc="Cross-platform RAFT file and folder encryptor (GUI and CLI) — git version"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Bjork133/raft"
 license=('MIT')
@@ -20,47 +20,50 @@ optdepends=(
 makedepends=(
   'base-devel'
   'cargo'
+  'git'
   'nodejs'
   'npm'
   'pkgconf'
   'rust'
   'webkit2gtk-4.1'
 )
-provides=('raft')
-
-_repo=raft
-_tag="v$pkgver"
+provides=('raft-crypt' 'raft')
+conflicts=('raft-crypt' 'raft-crypt-bin')
+options=('!debug')
 
 source=(
-  "$_repo-$pkgver.tar.gz::https://github.com/Bjork133/$_repo/archive/refs/tags/$_tag.tar.gz"
+  'git+https://github.com/Bjork133/raft.git'
   'raft.desktop'
 )
-sha256sums=(
-  '08094b1e6f05ac1a5ef1d83ddad886fb7d557ed3dbc15e801b4c4007d6121be1'
-  '011505f285dd75b34096948c7d3a41bc2eaee3ab58796528f3caa6510da42afa'
-)
+sha256sums=('SKIP' 'SKIP')
+
+pkgver() {
+  cd raft
+  git describe --long --tags --abbrev=7 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g' ||
+    printf 'r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
 
 build() {
-  cd "$srcdir/$_repo-$pkgver"
+  cd raft
 
   # Tauri embeds the web frontend at compile time, so build it before cargo.
   cd crates/raft-gui
   npm ci --no-audit --no-fund
   npm run build
-  cd "$srcdir/$_repo-$pkgver"
+  cd "$srcdir/raft"
 
   cargo build --release --locked -p raft-cli -p raft-gui
 }
 
 package() {
-  cd "$srcdir/$_repo-$pkgver"
+  cd "$srcdir/raft"
 
   install -Dm755 target/release/raft "$pkgdir/usr/bin/raft"
   install -Dm755 target/release/raft-gui "$pkgdir/usr/bin/raft-gui"
 
   install -Dm644 "$srcdir/raft.desktop" "$pkgdir/usr/share/applications/raft.desktop"
 
-  local _dir="$srcdir/$_repo-$pkgver/crates/raft-gui/icons"
+  local _dir="$srcdir/raft/crates/raft-gui/icons"
   install -Dm644 "$_dir/32x32.png"      "$pkgdir/usr/share/icons/hicolor/32x32/apps/raft.png"
   install -Dm644 "$_dir/64x64.png"      "$pkgdir/usr/share/icons/hicolor/64x64/apps/raft.png"
   install -Dm644 "$_dir/128x128.png"    "$pkgdir/usr/share/icons/hicolor/128x128/apps/raft.png"
